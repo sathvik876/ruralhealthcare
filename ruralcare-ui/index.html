@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuralCare AI — Offline Medical Triage & Diagnostics</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+
+    .radial-bg {
+      background: radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.15) 0%, rgba(15, 23, 42, 0) 45%),
+                  radial-gradient(circle at 90% 80%, rgba(29, 78, 216, 0.12) 0%, rgba(15, 23, 42, 0) 50%),
+                  #0b1120;
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: all 0.2s ease-in-out;
+    }
+
+    .glass-card-hover:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(20, 184, 166, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .custom-input {
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="radial-bg flex flex-col min-h-screen">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="w-full border-b border-slate-800/60 bg-slate-950/60 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('features')">
+        <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center border border-teal-500/30">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <span class="font-bold text-lg text-white tracking-tight">RuralCare <span class="text-teal-400">AI</span></span>
+      </div>
+
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <button id="nav-features" onclick="switchView('features')" class="text-slate-400 hover:text-white transition">Features</button>
+        <button id="nav-how-it-works" onclick="switchView('how-it-works')" class="text-slate-400 hover:text-white transition">How it works</button>
+        <button id="nav-help" onclick="switchView('help')" class="text-slate-400 hover:text-white transition">Help Center</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="switchView('auth')" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 transition">Log in</button>
+        <button onclick="switchView('auth')" class="text-sm font-medium bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-lg transition shadow-lg shadow-teal-900/20">Get started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow flex flex-col justify-center py-8">
+
+    <!-- ==================== VIEW 1: FEATURES ==================== -->
+    <div id="view-features" class="max-w-6xl mx-auto px-6 w-full space-y-12">
+      <!-- Hero -->
+      <div class="text-center space-y-4 max-w-3xl mx-auto pt-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i> Purpose-Built for Low-Resource Settings
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+          Clinical decision support <br><span class="text-teal-400">everywhere you need it</span>
+        </h1>
+        <p class="text-slate-400 text-sm md:text-base leading-relaxed">
+          Empowering community health workers with offline AI triage, automated vital analysis, and seamless district-wide sync when connected.
+        </p>
+      </div>
+
+      <!-- Main Feature Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl space-y-4 border border-slate-700/50">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/20">
+            <i data-lucide="wifi-off" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">100% Offline Core</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Runs quantized neural networks directly on budget Android devices. No cell service or satellite connection required during patient assessment.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Local SQLite encrypted vault</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Zero API latency in field</li>
+          </ul>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-4 border border-slate-700/50">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/20">
+            <i data-lucide="git-merge" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Hybrid Triage Model</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Combines strict WHO/ICMR clinical guidelines with machine learning to identify high-risk conditions like sepsis, pre-eclampsia, and severe anemia.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Clear RED/YELLOW/GREEN alerts</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Full human-in-the-loop overrides</li>
+          </ul>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-4 border border-slate-700/50">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/20">
+            <i data-lucide="languages" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Voice & Vernacular Intake</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Field workers speak naturally in local dialects. Automatic speech recognition converts symptoms into structured patient health records.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Supports 12 regional languages</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Audio-guided field forms</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Metrics Callout -->
+      <div class="glass-card rounded-2xl p-8 border border-slate-700/50 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <h4 class="text-xl font-bold text-white">Ready to deploy in your district?</h4>
+          <p class="text-xs text-slate-400 mt-1">Setup takes less than 2 hours per Primary Health Centre (PHC).</p>
+        </div>
+        <button onclick="switchView('auth')" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition shadow-lg shadow-teal-900/30">
+          Request Field Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: HOW IT WORKS ==================== -->
+    <div id="view-how-it-works" class="hidden max-w-5xl mx-auto px-6 w-full space-y-12">
+      <div class="text-center space-y-4 max-w-2xl mx-auto pt-4">
+        <div class="w-10 h-10 rounded-full bg-teal-500/10 text-teal-400 mx-auto flex items-center justify-center border border-teal-500/20">
+          <i data-lucide="workflow" class="w-5 h-5"></i>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">How RuralCare AI Works</h1>
+        <p class="text-slate-400 text-sm">
+          A 4-step seamless workflow built specifically for ASHA and ANM field workers.
+        </p>
+      </div>
+
+      <!-- Step-by-Step Flow -->
+      <div class="space-y-6">
+        <!-- Step 1 -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+            01
+          </div>
+          <div class="space-y-2 flex-grow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Rapid Patient Registration & Vitals Input</h3>
+              <span class="text-[11px] font-semibold text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-md border border-teal-500/20">~45 Seconds</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Worker opens RuralCare AI on their tablet. Enter basic demographic info or scan existing health ID card. Input temperature, blood pressure, pulse, and oxygen saturation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+            02
+          </div>
+          <div class="space-y-2 flex-grow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Guided Symptom Check & Speech Assessment</h3>
+              <span class="text-[11px] font-semibold text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-md border border-teal-500/20">~60 Seconds</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              The worker records the patient speaking about their complaints in their local language. The on-device engine translates speech into standardized clinical diagnostic codes.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+            03
+          </div>
+          <div class="space-y-2 flex-grow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Instant AI Triage & Referral Generation</h3>
+              <span class="text-[11px] font-semibold text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-md border border-teal-500/20">Real-Time</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              The on-device model provides immediate risk stratification: Green (Routine Home Care), Yellow (Schedule PHC Visit), or Red (Emergency Evacuation Required).
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+            04
+          </div>
+          <div class="space-y-2 flex-grow">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Background Sync & Supervisor Escalation</h3>
+              <span class="text-[11px] font-semibold text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-md border border-teal-500/20">Automated</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              When the device enters range of cellular signal or Wi-Fi, records automatically batch-sync to the central district database. Emergency Red cases trigger instant SMS notifications to duty doctors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: HELP CENTER ==================== -->
+    <div id="view-help" class="hidden max-w-5xl mx-auto px-6 w-full space-y-10">
+      <!-- Hero Banner -->
+      <div class="text-center space-y-4 max-w-2xl mx-auto pt-4">
+        <div class="w-10 h-10 rounded-full bg-teal-500/10 text-teal-400 mx-auto flex items-center justify-center border border-teal-500/20 mb-2">
+          <i data-lucide="life-buoy" class="w-5 h-5"></i>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">How can we help?</h1>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Search guides written for the field — most answers work without opening a browser tab.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-xl mx-auto pt-2">
+          <i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+          <input id="help-search-input" type="text" onkeyup="filterArticles()" placeholder="Search articles (e.g. sync, triage, password)..." class="w-full custom-input pl-12 pr-4 py-3 rounded-xl text-sm focus:ring-1 focus:ring-teal-500/50">
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <button onclick="setFilter('all')" class="filter-btn active-filter px-4 py-1.5 rounded-full text-xs font-medium bg-teal-500/20 border border-teal-500/40 text-teal-300">All</button>
+          <button onclick="setFilter('Getting Started')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">Getting Started</button>
+          <button onclick="setFilter('AI Assessment')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">AI Assessment</button>
+          <button onclick="setFilter('Sync & Offline')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">Sync & Offline</button>
+          <button onclick="setFilter('Account')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">Account</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Help Cards Grid -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Cards generated by JS -->
+      </div>
+
+      <!-- Support CTA Banner -->
+      <div class="glass-card rounded-2xl p-8 text-center space-y-6 mt-8">
+        <div>
+          <h2 class="text-xl font-bold text-white">Still stuck in the field?</h2>
+          <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            Reach your district supervisor directly, or queue an encrypted message for delivery when back online.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="alert('Connecting to supervisor phone hotline...')" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-200 text-xs font-semibold flex items-center gap-2 transition">
+            <i data-lucide="phone" class="w-4 h-4"></i> Call supervisor
+          </button>
+          <button onclick="alert('Support ticket saved to offline queue. It will send automatically once online.')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold flex items-center gap-2 transition shadow-lg shadow-teal-900/30">
+            <i data-lucide="message-square" class="w-4 h-4"></i> Message support
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: AUTH FLOW ==================== -->
+    <div id="view-auth" class="hidden max-w-6xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-6">
+      <!-- Left Hero Box -->
+      <div class="lg:col-span-5">
+        <div class="glass-card p-8 rounded-2xl space-y-8 relative overflow-hidden border border-slate-700/50">
+          <div class="space-y-4">
+            <span class="text-[11px] font-bold tracking-wider text-teal-400 uppercase">Built for the field</span>
+            <h2 class="text-3xl font-bold text-white leading-tight">
+              Triage that works <span class="text-teal-400">100% offline.</span>
+            </h2>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              No signal, no problem. RuralCare AI runs entirely on-device so health workers can assess patients anywhere, then sync the moment connectivity returns.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800 flex items-center gap-4 text-xs font-medium text-slate-400">
+            <span>2,400+ villages</span>
+            <span>•</span>
+            <span>18,000+ triages run</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Section -->
+      <div class="lg:col-span-7 max-w-md w-full mx-auto space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Create your account</h2>
+          <p class="text-xs text-slate-400 mt-1">Join your district's rural health network in a couple of minutes.</p>
+        </div>
+
+        <!-- Multi-step Indicator Bar -->
+        <div class="grid grid-cols-2 gap-2">
+          <div id="step-bar-1" class="h-1.5 rounded-full bg-teal-500"></div>
+          <div id="step-bar-2" class="h-1.5 rounded-full bg-slate-800"></div>
+        </div>
+
+        <!-- Form Step 1 -->
+        <form id="form-step-1" class="space-y-4" onsubmit="handleNextStep(event)">
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Full Name</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <input type="text" placeholder="e.g. Sunita Devi" required class="w-full custom-input pl-10 pr-4 py-2.5 rounded-xl text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Email or Mobile Number</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <input type="text" placeholder="worker@health.gov.in" required class="w-full custom-input pl-10 pr-4 py-2.5 rounded-xl text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Role</label>
+            <div class="relative">
+              <select class="w-full custom-input pl-4 pr-10 py-2.5 rounded-xl text-sm appearance-none cursor-pointer">
+                <option value="asha">ASHA Worker</option>
+                <option value="anm">ANM Worker</option>
+                <option value="supervisor">District Supervisor</option>
+                <option value="doctor">Medical Officer</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition mt-2 shadow-lg shadow-teal-900/30">
+            Continue
+          </button>
+        </form>
+
+        <!-- Form Step 2 (Initially Hidden) -->
+        <form id="form-step-2" class="hidden space-y-4" onsubmit="handleFormSubmit(event)">
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Village / Health Block</label>
+            <div class="relative">
+              <i data-lucide="map-pin" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <input type="text" placeholder="e.g. Rampur Sub-Center" required class="w-full custom-input pl-10 pr-4 py-2.5 rounded-xl text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <input type="password" placeholder="••••••••" minlength="8" required class="w-full custom-input pl-10 pr-4 py-2.5 rounded-xl text-sm">
+            </div>
+            <p class="text-[11px] text-slate-500">Minimum 8 characters</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Confirm Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
+              <input type="password" placeholder="••••••••" minlength="8" required class="w-full custom-input pl-10 pr-4 py-2.5 rounded-xl text-sm">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button type="button" onclick="handlePrevStep()" class="w-1/3 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-200 font-semibold text-sm transition">
+              Back
+            </button>
+            <button type="submit" class="w-2/3 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition shadow-lg shadow-teal-900/30">
+              Create Account
+            </button>
+          </div>
+        </form>
+
+        <p class="text-center text-xs text-slate-400">
+          Already have an account? <a href="#" onclick="switchView('auth')" class="text-teal-400 font-semibold hover:underline">Sign In</a>
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ARTICLE MODAL DIALOG -->
+  <div id="article-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-2xl w-full rounded-2xl p-6 md:p-8 space-y-6 max-h-[85vh] overflow-y-auto border border-slate-700">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="modal-category" class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20 mb-2">Category</span>
+          <h2 id="modal-title" class="text-xl font-bold text-white">Article Title</h2>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="text-xs md:text-sm text-slate-300 leading-relaxed space-y-3">
+        <!-- Body content populated by JS -->
+      </div>
+      <div class="pt-4 border-t border-slate-800 flex justify-end">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-semibold">
+          Close Article
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT FOR DYNAMIC INTERACTION -->
+  <script>
+    // Help Center Knowledge Base Data
+    const articles = [
+      {
+        id: 1,
+        category: "Getting Started",
+        title: "Setting up RuralCare AI on a new device",
+        summary: "Install the offline model bundle and configure your first sync.",
+        content: `
+          <p>To prepare a new Android field tablet or smartphone for RuralCare AI:</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Ensure the device has at least 1.5 GB of free internal storage.</li>
+            <li>Connect to a Wi-Fi or LTE connection at the Primary Health Centre (PHC).</li>
+            <li>Launch RuralCare AI and tap <b>Download Local Model Bundle</b>. This downloads the offline quantized neural network weights (approx. 420 MB).</li>
+            <li>Once complete, turn off Mobile Data to verify that symptom intake and risk triage function without internet access.</li>
+          </ol>
+        `
+      },
+      {
+        id: 2,
+        category: "Getting Started",
+        title: "Recording a patient in under 60 seconds",
+        summary: "A field-tested walkthrough of the intake flow.",
+        content: `
+          <p>For high-volume immunization or screening drives, follow this streamlined method:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>Tap Quick Register:</b> Enter Patient Age and Gender (Name can be completed during follow-up).</li>
+            <li><b>Speak Symptoms:</b> Press the microphone icon and ask the patient to describe how they feel in their native language.</li>
+            <li><b>Input Vitals:</b> Input BP and O2 levels using the quick numeric dialer.</li>
+            <li><b>Review Recommendation:</b> The system outputs immediate triage color tags and suggested next steps.</li>
+          </ul>
+        `
+      },
+      {
+        id: 3,
+        category: "AI Assessment",
+        title: "How the triage model makes a recommendation",
+        summary: "Understand the rule-engine + ML hybrid and when it escalates.",
+        content: `
+          <p>RuralCare AI combines two safety layers:</p>
+          <p><b>1. Deterministic Rule Engine:</b> Hardcoded clinical protocols based on WHO Integrated Management of Childhood Illness (IMCI) and maternal health guidelines. Any vital sign out of range automatically flags severe risk.</p>
+          <p><b>2. Machine Learning Classifier:</b> Analyzes symptom co-occurrences and speech nuance to catch non-obvious risks (e.g. early sepsis or severe dehydration).</p>
+        `
+      },
+      {
+        id: 4,
+        category: "AI Assessment",
+        title: "What to do when the AI and your judgment disagree",
+        summary: "Guidance for overriding a recommendation safely.",
+        content: `
+          <p><b>Your clinical judgment always overrides the AI.</b></p>
+          <p>If RuralCare AI recommends a Green status but you observe signs of distress (such as lethargy, pale skin, or chest indrawing):</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Tap <b>Override Triage Level</b> at the bottom of the screen.</li>
+            <li>Select your new assessment level (Yellow or Red).</li>
+            <li>Select a quick reason tag (e.g., "Field observation override"). The system logs this for district quality assurance to improve the model.</li>
+          </ul>
+        `
+      },
+      {
+        id: 5,
+        category: "Sync & Offline",
+        title: "Why some records show 'Pending sync'",
+        summary: "How the queue works and when it retries.",
+        content: `
+          <p>When you conduct patient triages without network connectivity, records are stored in a local encrypted database with a <b>Pending Sync</b> status badge.</p>
+          <p>The queue automatically detects when your device reconnects to internet and uploads batches in the background. Your records remain safe even if the tablet restarts or runs out of battery.</p>
+        `
+      },
+      {
+        id: 6,
+        category: "Account",
+        title: "Resetting your password from the field",
+        summary: "Steps for health workers without email access.",
+        content: `
+          <p>If you forget your PIN or password in a remote village without cellular reception:</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Ask a peer ANM/ASHA worker to open their RuralCare AI app.</li>
+            <li>Navigate to <b>Supervisor Tools > Issue Temporary Offline Reset Code</b>.</li>
+            <li>Enter the generated 6-digit peer security code into your login screen to set a new 4-digit PIN.</li>
+          </ol>
+        `
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    // Initialize Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderArticles();
+    });
+
+    // View Navigation Logic
+    function switchView(viewName) {
+      const views = ['features', 'how-it-works', 'help', 'auth'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+
+        const navEl = document.getElementById(`nav-${v}`);
+        if (navEl) {
+          navEl.classList.remove('text-teal-400');
+          navEl.classList.add('text-slate-400');
+        }
+      });
+
+      const activeView = document.getElementById(`view-${viewName}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      const activeNav = document.getElementById(`nav-${viewName}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-teal-400');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Help Articles
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      const searchTerm = (document.getElementById('help-search-input')?.value || '').toLowerCase();
+
+      const filtered = articles.filter(a => {
+        const matchesCategory = activeFilter === 'all' || a.category === activeFilter;
+        const matchesSearch = a.title.toLowerCase().includes(searchTerm) || 
+                              a.summary.toLowerCase().includes(searchTerm) || 
+                              a.category.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 text-center py-12 glass-card rounded-2xl">
+            <p class="text-slate-400 text-sm">No articles found matching your criteria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <div onclick="openModal(${a.id})" class="glass-card glass-card-hover p-6 rounded-2xl cursor-pointer flex flex-col justify-between group border border-slate-700/40">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">${a.category}</span>
+            <h3 class="text-base font-semibold text-white group-hover:text-teal-300 transition flex items-center justify-between gap-2">
+              ${a.title}
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-teal-400 transition shrink-0"></i>
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${a.summary}</p>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function setFilter(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.innerText.trim().toLowerCase() === cat.toLowerCase()) {
+          btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-teal-500/20 border border-teal-500/40 text-teal-300";
+        } else {
+          btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition";
+        }
+      });
+      renderArticles();
+    }
+
+    function filterArticles() {
+      renderArticles();
+    }
+
+    // Modal Logic
+    function openModal(articleId) {
+      const article = articles.find(a => a.id === articleId);
+      if (!article) return;
+
+      document.getElementById('modal-category').innerText = article.category;
+      document.getElementById('modal-title').innerText = article.title;
+      document.getElementById('modal-body').innerHTML = article.content;
+
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    // Step navigation inside Auth Flow
+    function handleNextStep(e) {
+      e.preventDefault();
+      document.getElementById('form-step-1').classList.add('hidden');
+      document.getElementById('form-step-2').classList.remove('hidden');
+
+      document.getElementById('step-bar-2').classList.remove('bg-slate-800');
+      document.getElementById('step-bar-2').classList.add('bg-teal-500');
+    }
+
+    function handlePrevStep() {
+      document.getElementById('form-step-2').classList.add('hidden');
+      document.getElementById('form-step-1').classList.remove('hidden');
+
+      document.getElementById('step-bar-2').classList.remove('bg-teal-500');
+      document.getElementById('step-bar-2').classList.add('bg-slate-800');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Account created successfully! Redirecting to field triage dashboard...');
+      switchView('features');
+    }
+  </script>
+</body>
+</html>
