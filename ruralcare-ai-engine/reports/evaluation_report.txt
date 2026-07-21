@@ -1,0 +1,116 @@
+RuralCare AI — Triage Risk Model Evaluation Report
+Train rows: 3200   Test rows: 800   Features: 51
+Test-set class balance:
+risk_level
+stable      0.518
+moderate    0.315
+critical    0.168
+
+Decision Tree
+=============
+
+--- Decision Tree (test set) ---
+Accuracy:            0.8850
+Precision (macro):   0.8731
+Recall (macro):      0.8819
+F1 score (macro):    0.8773
+F1 score (weighted): 0.8850
+ROC-AUC (macro, OvR):0.9266
+
+Classification report:
+              precision    recall  f1-score   support
+
+      stable       0.93      0.92      0.92       414
+    moderate       0.83      0.82      0.82       252
+    critical       0.87      0.91      0.89       134
+
+    accuracy                           0.89       800
+   macro avg       0.87      0.88      0.88       800
+weighted avg       0.89      0.89      0.88       800
+
+Confusion matrix (rows = actual, columns = predicted):
+                   stable    moderate    critical
+       stable         380          31           3
+     moderate          30         206          16
+     critical           0          12         122
+
+Random Forest
+=============
+
+--- Random Forest (test set) ---
+Accuracy:            0.9113
+Precision (macro):   0.9062
+Recall (macro):      0.8997
+F1 score (macro):    0.9027
+F1 score (weighted): 0.9106
+ROC-AUC (macro, OvR):0.9460
+
+Classification report:
+              precision    recall  f1-score   support
+
+      stable       0.93      0.96      0.94       414
+    moderate       0.88      0.84      0.86       252
+    critical       0.91      0.90      0.91       134
+
+    accuracy                           0.91       800
+   macro avg       0.91      0.90      0.90       800
+weighted avg       0.91      0.91      0.91       800
+
+Confusion matrix (rows = actual, columns = predicted):
+                   stable    moderate    critical
+       stable         397          16           1
+     moderate          30         211          11
+     critical           0          13         121
+
+Ensemble (soft-voting: 35% Decision Tree + 65% Random Forest)
+=============================================================
+
+--- Ensemble (test set) ---
+Accuracy:            0.9087
+Precision (macro):   0.9063
+Recall (macro):      0.9020
+F1 score (macro):    0.9041
+F1 score (weighted): 0.9084
+ROC-AUC (macro, OvR):0.9429
+
+Classification report:
+              precision    recall  f1-score   support
+
+      stable       0.93      0.95      0.94       414
+    moderate       0.87      0.84      0.85       252
+    critical       0.92      0.92      0.92       134
+
+    accuracy                           0.91       800
+   macro avg       0.91      0.90      0.90       800
+weighted avg       0.91      0.91      0.91       800
+
+Confusion matrix (rows = actual, columns = predicted):
+                   stable    moderate    critical
+       stable         392          22           0
+     moderate          30         212          10
+     critical           0          11         123
+
+Random Forest feature importances (top 15)
+==========================================
+
+composite_risk_signal     0.2113
+symptom_count             0.1185
+spo2_pct                  0.0826
+critical_symptom_count    0.0756
+pulse_bpm                 0.0663
+temperature_c             0.0610
+flag_hypoxia              0.0522
+flag_fever                0.0422
+bp_systolic               0.0407
+flag_severe_hypoxia       0.0355
+bp_diastolic              0.0306
+flag_tachycardia          0.0237
+pain_level                0.0220
+symptom_unconscious       0.0127
+age                       0.0120
+
+Overfitting check (train vs test accuracy)
+==========================================
+
+Decision Tree  — train: 0.9106  test: 0.8850
+Random Forest  — train: 0.9237  test: 0.9113
